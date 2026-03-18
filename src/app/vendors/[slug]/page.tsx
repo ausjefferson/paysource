@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import Image from "next/image";
 import {
   Globe, Shield, CheckCircle2, ExternalLink, Star, MessageSquarePlus,
   Code2, Clock, HeadphonesIcon, Building, CreditCard, Zap, ArrowRight
@@ -11,6 +10,7 @@ import { pricingLabel, companySizeLabel, ratingLabel } from "@/lib/utils";
 import StarRating from "@/components/StarRating";
 import ReviewCard from "@/components/ReviewCard";
 import VendorCard from "@/components/VendorCard";
+import VendorLogo from "@/components/VendorLogo";
 
 export async function generateStaticParams() {
   return VENDORS.map((v) => ({ slug: v.slug }));
@@ -99,7 +99,7 @@ export default async function VendorPage({ params }: { params: Promise<{ slug: s
             <div className="flex-1">
               <div className="flex items-start gap-5">
                 <div className="h-16 w-16 rounded-2xl border border-navy-100 bg-white flex items-center justify-center overflow-hidden shrink-0 shadow-sm">
-                  <Image src={vendor.logoUrl} alt={vendor.name} width={52} height={52} className="object-contain" />
+                  <VendorLogo src={vendor.logoUrl} alt={vendor.name} size={52} />
                 </div>
                 <div>
                   <div className="flex items-center gap-3 flex-wrap">

@@ -1,9 +1,9 @@
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowRight, Shield, Globe } from "lucide-react";
 import { Vendor } from "@/lib/data";
 import { pricingLabel, companySizeLabel } from "@/lib/utils";
 import StarRating from "./StarRating";
+import VendorLogo from "./VendorLogo";
 
 interface VendorCardProps {
   vendor: Vendor;
@@ -26,14 +26,7 @@ export default function VendorCard({ vendor, compact = false }: VendorCardProps)
         className="card flex items-center gap-4 p-4 hover:border-brand-200 hover:shadow-md transition-all group"
       >
         <div className="h-10 w-10 rounded-lg border border-navy-100 bg-white flex items-center justify-center overflow-hidden shrink-0">
-          <Image
-            src={vendor.logoUrl}
-            alt={vendor.name}
-            width={32}
-            height={32}
-            className="object-contain"
-            onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
-          />
+          <VendorLogo src={vendor.logoUrl} alt={vendor.name} size={32} />
         </div>
         <div className="flex-1 min-w-0">
           <p className="font-semibold text-navy-900 text-sm truncate">{vendor.name}</p>
@@ -52,18 +45,7 @@ export default function VendorCard({ vendor, compact = false }: VendorCardProps)
       {/* Header */}
       <div className="flex items-start gap-4">
         <div className="h-12 w-12 rounded-xl border border-navy-100 bg-white flex items-center justify-center overflow-hidden shrink-0 p-1">
-          <Image
-            src={vendor.logoUrl}
-            alt={vendor.name}
-            width={40}
-            height={40}
-            className="object-contain"
-            onError={(e) => {
-              const el = e.target as HTMLImageElement;
-              el.style.display = "none";
-              el.parentElement!.innerHTML = `<span class="text-base font-bold text-brand-600">${vendor.name[0]}</span>`;
-            }}
-          />
+          <VendorLogo src={vendor.logoUrl} alt={vendor.name} size={40} />
         </div>
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 flex-wrap">

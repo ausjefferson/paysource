@@ -10,7 +10,15 @@
       "Bash(gh --version)",
       "Bash(git init)",
       "Bash(git add .)",
-      "Bash(git commit -m \"Initial commit: PaySource MVP\")"
+      "Bash(git commit -m \"Initial commit: PaySource MVP\")",
+      "Bash(git config --global user.email \"ausjefferson@gmail.com\")",
+      "Bash(git config --global user.name \"ausjefferson\")",
+      "Bash(git remote add origin https://github.com/ausjefferson/paysource.git)",
+      "Bash(git branch -M main)",
+      "Bash(git push -u origin main)",
+      "Bash(npm run build)",
+      "Bash(git commit -m \"Fix build errors: client component event handlers\")",
+      "Bash(git push)"
     ]
   }
 }

@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
 import { Search, ArrowRight, Star, Shield, Globe, Zap, TrendingUp, Users } from "lucide-react";
 import { VENDORS, CATEGORIES, REVIEWS } from "@/lib/data";
 import VendorCard from "@/components/VendorCard";
 import StarRating from "@/components/StarRating";
+import VendorLogo from "@/components/VendorLogo";
 
 export const metadata: Metadata = {
   title: "PaySource — Payments Infrastructure Vendor Reviews",
@@ -188,13 +188,7 @@ export default function HomePage() {
                 >
                   <span className="text-sm font-bold text-navy-400 w-5 shrink-0">#{i + 1}</span>
                   <div className="h-9 w-9 rounded-lg border border-navy-100 bg-white flex items-center justify-center overflow-hidden shrink-0">
-                    <Image
-                      src={vendor.logoUrl}
-                      alt={vendor.name}
-                      width={28}
-                      height={28}
-                      className="object-contain"
-                    />
+                    <VendorLogo src={vendor.logoUrl} alt={vendor.name} size={28} />
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className="font-semibold text-navy-900 text-sm truncate">{vendor.name}</p>
