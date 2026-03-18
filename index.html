@@ -1,0 +1,1623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pilot — Bookkeeping, Tax & CFO Services for Startups</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=La+Belle+Aurore&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --purple: #5F2EE5;
+      --purple-light: #7B4FEA;
+      --purple-dark: #4A20C8;
+      --purple-bg: rgba(95, 46, 229, 0.06);
+      --purple-border: rgba(95, 46, 229, 0.2);
+      --gray-100: #F7F7F9;
+      --gray-200: #EFEFEF;
+      --gray-300: #E0E0E0;
+      --gray-500: #8A8A9A;
+      --gray-700: #444454;
+      --black: #0D0D1A;
+      --white: #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--black);
+      background: var(--white);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ───────────────── NAV ───────────────── */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: var(--white);
+      border-bottom: 1px solid var(--gray-200);
+      transition: box-shadow 0.25s ease;
+    }
+    .navbar.scrolled { box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-logo {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--purple);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+      flex-shrink: 0;
+    }
+    .nav-logo span { color: var(--black); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex: 1;
+    }
+
+    .nav-link {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--gray-700);
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-link:hover { background: var(--gray-100); color: var(--black); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn-ghost {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--gray-700);
+      text-decoration: none;
+      padding: 9px 18px;
+      border-radius: 8px;
+      border: 1px solid var(--gray-300);
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .btn-ghost:hover { border-color: var(--purple); color: var(--purple); }
+
+    .btn-primary {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--white);
+      text-decoration: none;
+      padding: 10px 22px;
+      border-radius: 8px;
+      background: var(--purple);
+      border: none;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary:hover { background: var(--purple-dark); transform: translateY(-1px); }
+
+    /* ───────────────── HERO ───────────────── */
+    .hero {
+      padding: 140px 24px 100px;
+      background: linear-gradient(160deg, #faf8ff 0%, #f0ebff 40%, #fff 80%);
+      overflow: hidden;
+      position: relative;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -120px; right: -120px;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(95,46,229,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(95,46,229,0.1);
+      color: var(--purple);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 24px;
+      border: 1px solid rgba(95,46,229,0.2);
+    }
+    .hero-badge::before {
+      content: '★';
+      font-size: 11px;
+    }
+
+    .hero-headline {
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -1.5px;
+      color: var(--black);
+      margin-bottom: 20px;
+    }
+    .hero-headline em {
+      font-style: normal;
+      color: var(--purple);
+      font-family: 'La Belle Aurore', cursive;
+      font-size: 1.08em;
+    }
+
+    .hero-sub {
+      font-size: 18px;
+      color: var(--gray-700);
+      line-height: 1.65;
+      margin-bottom: 40px;
+      max-width: 480px;
+    }
+
+    .hero-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-width: 440px;
+    }
+
+    .hero-form-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .hero-input {
+      flex: 1;
+      font-size: 15px;
+      font-family: inherit;
+      padding: 14px 18px;
+      border: 1.5px solid var(--gray-300);
+      border-radius: 10px;
+      outline: none;
+      background: var(--white);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      color: var(--black);
+    }
+    .hero-input::placeholder { color: var(--gray-500); }
+    .hero-input:focus {
+      border-color: var(--purple);
+      box-shadow: 0 0 0 3px rgba(95,46,229,0.12);
+    }
+
+    .hero-form .btn-primary {
+      font-size: 15px;
+      padding: 14px 28px;
+      border-radius: 10px;
+      justify-content: center;
+    }
+
+    .hero-trust {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .hero-avatars {
+      display: flex;
+    }
+    .hero-avatars span {
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      border: 2px solid white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      margin-left: -8px;
+      color: white;
+    }
+    .hero-avatars span:first-child { margin-left: 0; }
+    .av1 { background: #5F2EE5; }
+    .av2 { background: #E5612E; }
+    .av3 { background: #2EE5A3; }
+    .av4 { background: #E5C12E; }
+
+    .hero-trust-text {
+      font-size: 13px;
+      color: var(--gray-500);
+    }
+    .hero-trust-text strong { color: var(--black); }
+
+    /* Hero right / dashboard mockup */
+    .hero-visual {
+      position: relative;
+    }
+
+    .dashboard-card {
+      background: white;
+      border-radius: 20px;
+      border: 1.5px solid var(--gray-200);
+      box-shadow: 0 24px 64px rgba(0,0,0,0.10), 0 4px 16px rgba(95,46,229,0.08);
+      padding: 28px;
+      position: relative;
+    }
+
+    .dash-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+    }
+    .dash-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--black);
+    }
+    .dash-period {
+      font-size: 12px;
+      color: var(--gray-500);
+      background: var(--gray-100);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .dash-metric-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .dash-metric {
+      background: var(--gray-100);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .dash-metric-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--gray-500);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 6px;
+    }
+    .dash-metric-value {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--black);
+      letter-spacing: -0.5px;
+    }
+    .dash-metric-delta {
+      font-size: 12px;
+      font-weight: 600;
+      color: #22C55E;
+      margin-top: 4px;
+    }
+    .dash-metric-delta.neg { color: #EF4444; }
+
+    .dash-chart {
+      height: 90px;
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+    .bar {
+      flex: 1;
+      border-radius: 5px 5px 0 0;
+      background: var(--purple-border);
+      transition: background 0.2s;
+      cursor: pointer;
+    }
+    .bar:hover { background: var(--purple); }
+    .bar.active { background: var(--purple); }
+
+    .dash-items {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .dash-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px;
+      border-radius: 10px;
+      background: var(--gray-100);
+    }
+    .dash-item-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .dash-item-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--black);
+      flex: 1;
+    }
+    .dash-item-amount {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--black);
+    }
+    .dash-item-status {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 100px;
+    }
+    .status-done { background: rgba(34,197,94,0.12); color: #16A34A; }
+    .status-pending { background: rgba(234,179,8,0.12); color: #B45309; }
+
+    /* Floating badge */
+    .float-badge {
+      position: absolute;
+      background: white;
+      border-radius: 14px;
+      padding: 12px 16px;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.12);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 1.5px solid var(--gray-200);
+    }
+    .float-badge-1 {
+      top: -24px; right: -20px;
+    }
+    .float-badge-2 {
+      bottom: -20px; left: -20px;
+    }
+    .fb-icon {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+    .fb-text { font-size: 12px; line-height: 1.35; }
+    .fb-text strong { font-size: 13px; font-weight: 700; display: block; color: var(--black); }
+    .fb-text span { color: var(--gray-500); }
+
+    /* ───────────────── LOGOS ───────────────── */
+    .logos-section {
+      padding: 60px 24px;
+      background: var(--white);
+      border-top: 1px solid var(--gray-200);
+    }
+    .logos-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .logos-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gray-500);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 36px;
+    }
+    .logos-grid {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 40px 56px;
+    }
+    .logo-item {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--gray-300);
+      letter-spacing: -0.5px;
+      transition: color 0.2s;
+      cursor: default;
+    }
+    .logo-item:hover { color: var(--gray-700); }
+
+    /* ───────────────── SECTION SHARED ───────────────── */
+    section { padding: 100px 24px; }
+    .section-inner { max-width: 1200px; margin: 0 auto; }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--purple);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 16px;
+    }
+    .section-label::before {
+      content: '';
+      width: 20px; height: 2px;
+      background: var(--purple);
+      border-radius: 2px;
+    }
+
+    .section-title {
+      font-size: clamp(28px, 3vw, 42px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -1px;
+      color: var(--black);
+      margin-bottom: 16px;
+    }
+
+    .section-sub {
+      font-size: 17px;
+      color: var(--gray-700);
+      line-height: 1.65;
+      max-width: 600px;
+    }
+
+    /* ───────────────── SERVICES ───────────────── */
+    .services { background: var(--gray-100); }
+
+    .services-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    .services-header .section-sub { margin: 0 auto; }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .service-card {
+      background: var(--white);
+      border-radius: 18px;
+      padding: 32px;
+      border: 1.5px solid var(--gray-200);
+      transition: box-shadow 0.2s, border-color 0.2s, transform 0.2s;
+      cursor: default;
+    }
+    .service-card:hover {
+      box-shadow: 0 12px 40px rgba(95,46,229,0.10);
+      border-color: var(--purple-border);
+      transform: translateY(-3px);
+    }
+
+    .service-icon {
+      width: 52px; height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+
+    .service-name {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--black);
+      margin-bottom: 10px;
+    }
+
+    .service-desc {
+      font-size: 14px;
+      color: var(--gray-700);
+      line-height: 1.6;
+    }
+
+    .service-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--purple);
+      text-decoration: none;
+      margin-top: 18px;
+      transition: gap 0.15s;
+    }
+    .service-link:hover { gap: 10px; }
+    .service-link::after { content: '→'; }
+
+    /* ───────────────── HOW IT WORKS ───────────────── */
+    .how { background: var(--white); }
+
+    .how-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .how-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      margin-top: 40px;
+    }
+
+    .how-step {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      width: 40px; height: 40px;
+      border-radius: 12px;
+      background: var(--purple-bg);
+      border: 1.5px solid var(--purple-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--purple);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .step-content h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--black);
+      margin-bottom: 6px;
+    }
+    .step-content p {
+      font-size: 14px;
+      color: var(--gray-700);
+      line-height: 1.65;
+    }
+
+    .how-visual {
+      background: var(--gray-100);
+      border-radius: 24px;
+      padding: 36px;
+      border: 1.5px solid var(--gray-200);
+    }
+
+    .report-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      background: white;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      border: 1px solid var(--gray-200);
+    }
+    .report-row:last-child { margin-bottom: 0; }
+
+    .report-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--black);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .report-icon-sm {
+      width: 30px; height: 30px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+    }
+
+    .report-meta {
+      font-size: 12px;
+      color: var(--gray-500);
+    }
+
+    /* ───────────────── TESTIMONIALS ───────────────── */
+    .testimonials { background: var(--gray-100); }
+
+    .testimonials-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    .testimonials-header .section-sub { margin: 0 auto; }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .testimonial-card {
+      background: white;
+      border-radius: 18px;
+      padding: 32px;
+      border: 1.5px solid var(--gray-200);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .tcard-stars {
+      display: flex;
+      gap: 4px;
+      color: #F59E0B;
+      font-size: 16px;
+    }
+
+    .tcard-quote {
+      font-size: 15px;
+      color: var(--gray-700);
+      line-height: 1.7;
+      flex: 1;
+    }
+
+    .tcard-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .tcard-avatar {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 700;
+      color: white;
+      flex-shrink: 0;
+    }
+    .tcard-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--black);
+    }
+    .tcard-role {
+      font-size: 12px;
+      color: var(--gray-500);
+    }
+
+    /* ───────────────── TEAM ───────────────── */
+    .team { background: var(--white); }
+
+    .team-header {
+      margin-bottom: 60px;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .team-card {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1.5px solid var(--gray-200);
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .team-card:hover {
+      box-shadow: 0 16px 48px rgba(0,0,0,0.09);
+      transform: translateY(-4px);
+    }
+
+    .team-card-photo {
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 64px;
+    }
+
+    .team-card-body {
+      padding: 24px;
+      background: white;
+    }
+
+    .team-card-name {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--black);
+      margin-bottom: 4px;
+    }
+    .team-card-role {
+      font-size: 13px;
+      color: var(--purple);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .team-card-quote {
+      font-size: 14px;
+      color: var(--gray-700);
+      line-height: 1.65;
+      font-style: italic;
+    }
+    .team-card-quote::before { content: '"'; }
+    .team-card-quote::after { content: '"'; }
+
+    /* ───────────────── GRANT BANNER ───────────────── */
+    .grant-banner {
+      background: linear-gradient(135deg, var(--purple) 0%, #8B5CF6 50%, #A78BFA 100%);
+      padding: 72px 24px;
+    }
+
+    .grant-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+      color: white;
+    }
+
+    .grant-amount {
+      font-size: clamp(42px, 6vw, 72px);
+      font-weight: 800;
+      letter-spacing: -2px;
+      margin-bottom: 16px;
+      line-height: 1;
+    }
+    .grant-amount span { opacity: 0.7; font-size: 0.6em; vertical-align: super; }
+
+    .grant-desc {
+      font-size: 18px;
+      opacity: 0.85;
+      margin-bottom: 36px;
+      line-height: 1.6;
+    }
+
+    .grant-deadline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 8px 18px;
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 32px;
+    }
+
+    .btn-white {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--purple);
+      background: white;
+      padding: 14px 32px;
+      border-radius: 10px;
+      text-decoration: none;
+      display: inline-block;
+      transition: transform 0.15s, box-shadow 0.15s;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,0,0,0.2); }
+
+    /* ───────────────── PRICING TEASER ───────────────── */
+    .pricing { background: var(--gray-100); }
+
+    .pricing-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    .pricing-header .section-sub { margin: 0 auto; }
+
+    .pricing-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .pricing-card {
+      background: white;
+      border-radius: 20px;
+      padding: 36px;
+      border: 1.5px solid var(--gray-200);
+      position: relative;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .pricing-card:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,0,0,0.07); }
+    .pricing-card.featured {
+      border-color: var(--purple);
+      box-shadow: 0 8px 36px rgba(95,46,229,0.15);
+    }
+
+    .pricing-badge {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--purple);
+      color: white;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 16px;
+      border-radius: 100px;
+      white-space: nowrap;
+    }
+
+    .pricing-tier {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--purple);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 10px;
+    }
+
+    .pricing-price {
+      font-size: 42px;
+      font-weight: 800;
+      color: var(--black);
+      letter-spacing: -1.5px;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .pricing-price sup {
+      font-size: 22px;
+      font-weight: 600;
+      vertical-align: top;
+      margin-top: 8px;
+    }
+    .pricing-price sub {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--gray-500);
+    }
+
+    .pricing-desc {
+      font-size: 13px;
+      color: var(--gray-500);
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    .pricing-divider {
+      height: 1px;
+      background: var(--gray-200);
+      margin: 24px 0;
+    }
+
+    .pricing-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .pricing-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--gray-700);
+      line-height: 1.45;
+    }
+    .pricing-features li::before {
+      content: '✓';
+      width: 18px; height: 18px;
+      background: rgba(34,197,94,0.12);
+      color: #16A34A;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .btn-outline-purple {
+      display: block;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--purple);
+      border: 1.5px solid var(--purple);
+      padding: 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: background 0.15s, color 0.15s;
+    }
+    .btn-outline-purple:hover { background: var(--purple); color: white; }
+
+    .pricing-card.featured .btn-outline-purple {
+      background: var(--purple);
+      color: white;
+    }
+    .pricing-card.featured .btn-outline-purple:hover { background: var(--purple-dark); }
+
+    /* ───────────────── FOOTER ───────────────── */
+    footer {
+      background: var(--black);
+      color: var(--white);
+      padding: 80px 24px 40px;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 60px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .footer-brand { }
+    .footer-logo {
+      font-size: 22px;
+      font-weight: 800;
+      color: white;
+      margin-bottom: 14px;
+      display: block;
+    }
+    .footer-logo span { color: var(--purple-light); }
+
+    .footer-tagline {
+      font-size: 14px;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.65;
+      margin-bottom: 24px;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 10px;
+    }
+    .social-icon {
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.15s;
+      text-decoration: none;
+    }
+    .social-icon:hover { background: rgba(255,255,255,0.15); }
+
+    .footer-col h4 {
+      font-size: 13px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.5);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 18px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .footer-links a {
+      font-size: 14px;
+      color: rgba(255,255,255,0.65);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .footer-links a:hover { color: white; }
+
+    .footer-bottom {
+      padding-top: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-copy {
+      font-size: 13px;
+      color: rgba(255,255,255,0.4);
+    }
+
+    .footer-legal {
+      display: flex;
+      gap: 20px;
+    }
+    .footer-legal a {
+      font-size: 13px;
+      color: rgba(255,255,255,0.4);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .footer-legal a:hover { color: rgba(255,255,255,0.7); }
+
+    /* ───────────────── RESPONSIVE ───────────────── */
+    @media (max-width: 1024px) {
+      .services-grid,
+      .testimonials-grid,
+      .team-grid,
+      .pricing-cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .footer-top {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+      .footer-brand {
+        grid-column: span 3;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero-inner,
+      .how-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-visual { display: none; }
+      .hero { padding: 120px 24px 80px; }
+      .hero-headline { font-size: 32px; }
+
+      .services-grid,
+      .testimonials-grid,
+      .team-grid,
+      .pricing-cards {
+        grid-template-columns: 1fr;
+      }
+      .nav-links { display: none; }
+      .footer-top {
+        grid-template-columns: 1fr 1fr;
+      }
+      .footer-brand { grid-column: span 2; }
+      .dash-metric-row { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAVBAR ── -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a class="nav-logo" href="#">Pilot<span>.</span></a>
+      <div class="nav-links">
+        <a class="nav-link" href="#">Services</a>
+        <a class="nav-link" href="#">Industries</a>
+        <a class="nav-link" href="#">Why Pilot</a>
+        <a class="nav-link" href="#">Customers</a>
+        <a class="nav-link" href="#">Pricing</a>
+        <a class="nav-link" href="#">Resources</a>
+      </div>
+      <div class="nav-actions">
+        <a class="btn-ghost" href="#">Sign In</a>
+        <a class="btn-primary" href="#">Get Started</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-badge">Trusted by 3,000+ startups</div>
+        <h1 class="hero-headline">
+          If you're buried in bookkeeping,<br />
+          <em>who's leading</em> the company?
+        </h1>
+        <p class="hero-sub">
+          Pilot combines expert human accountants with powerful software to handle your books, taxes, and CFO needs — so you can focus on building.
+        </p>
+        <form class="hero-form" onsubmit="return false;">
+          <input class="hero-input" type="email" placeholder="Enter your work email" />
+          <a class="btn-primary" href="#" style="justify-content:center;padding:15px 28px;font-size:15px;">
+            Talk to Our Team
+          </a>
+          <div class="hero-trust">
+            <div class="hero-avatars">
+              <span class="av1">YJ</span>
+              <span class="av2">CL</span>
+              <span class="av3">NB</span>
+              <span class="av4">MK</span>
+            </div>
+            <p class="hero-trust-text"><strong>4.9/5 stars</strong> from 500+ customer reviews</p>
+          </div>
+        </form>
+      </div>
+
+      <div class="hero-visual">
+        <!-- Floating badge top-right -->
+        <div class="float-badge float-badge-1">
+          <div class="fb-icon" style="background:rgba(34,197,94,0.12);">📈</div>
+          <div class="fb-text">
+            <strong>+24% Growth</strong>
+            <span>vs. last quarter</span>
+          </div>
+        </div>
+
+        <!-- Dashboard card -->
+        <div class="dashboard-card">
+          <div class="dash-header">
+            <span class="dash-title">Financial Overview</span>
+            <span class="dash-period">Mar 2026</span>
+          </div>
+
+          <div class="dash-metric-row">
+            <div class="dash-metric">
+              <div class="dash-metric-label">Revenue</div>
+              <div class="dash-metric-value">$184K</div>
+              <div class="dash-metric-delta">↑ 18.4%</div>
+            </div>
+            <div class="dash-metric">
+              <div class="dash-metric-label">Expenses</div>
+              <div class="dash-metric-value">$62K</div>
+              <div class="dash-metric-delta neg">↑ 4.2%</div>
+            </div>
+            <div class="dash-metric">
+              <div class="dash-metric-label">Net Income</div>
+              <div class="dash-metric-value">$122K</div>
+              <div class="dash-metric-delta">↑ 31.7%</div>
+            </div>
+          </div>
+
+          <div class="dash-chart">
+            <div class="bar" style="height:40%"></div>
+            <div class="bar" style="height:55%"></div>
+            <div class="bar" style="height:38%"></div>
+            <div class="bar" style="height:70%"></div>
+            <div class="bar" style="height:52%"></div>
+            <div class="bar" style="height:65%"></div>
+            <div class="bar active" style="height:90%"></div>
+            <div class="bar" style="height:82%"></div>
+            <div class="bar" style="height:78%"></div>
+            <div class="bar" style="height:88%"></div>
+            <div class="bar" style="height:95%"></div>
+            <div class="bar" style="height:100%"></div>
+          </div>
+
+          <div class="dash-items">
+            <div class="dash-item">
+              <div class="dash-item-dot" style="background:#5F2EE5;"></div>
+              <span class="dash-item-name">Monthly Bookkeeping</span>
+              <span class="dash-item-amount">$2,400</span>
+              <span class="dash-item-status status-done">Done</span>
+            </div>
+            <div class="dash-item">
+              <div class="dash-item-dot" style="background:#22C55E;"></div>
+              <span class="dash-item-name">Q1 Tax Filing</span>
+              <span class="dash-item-amount">$1,800</span>
+              <span class="dash-item-status status-done">Done</span>
+            </div>
+            <div class="dash-item">
+              <div class="dash-item-dot" style="background:#F59E0B;"></div>
+              <span class="dash-item-name">R&amp;D Credit Review</span>
+              <span class="dash-item-amount">$850</span>
+              <span class="dash-item-status status-pending">In Progress</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating badge bottom-left -->
+        <div class="float-badge float-badge-2">
+          <div class="fb-icon" style="background:rgba(95,46,229,0.1);">🧾</div>
+          <div class="fb-text">
+            <strong>Tax Return Ready</strong>
+            <span>Reviewed by CPA</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── LOGOS ── -->
+  <div class="logos-section">
+    <div class="logos-inner">
+      <p class="logos-label">Trusted by growth-driven startups and small businesses</p>
+      <div class="logos-grid">
+        <span class="logo-item">Facktor</span>
+        <span class="logo-item">Maev</span>
+        <span class="logo-item">OptimalAI</span>
+        <span class="logo-item">Passage AI</span>
+        <span class="logo-item">Vetd</span>
+        <span class="logo-item">Standard Metrics</span>
+        <span class="logo-item">Voiceflow</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SERVICES ── -->
+  <section class="services">
+    <div class="section-inner">
+      <div class="services-header">
+        <div class="section-label">What We Do</div>
+        <h2 class="section-title">Everything your finance team needs</h2>
+        <p class="section-sub">From day-to-day bookkeeping to strategic CFO guidance — we handle it all with a blend of expert humans and smart software.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon" style="background:rgba(95,46,229,0.08);">📒</div>
+          <h3 class="service-name">Bookkeeping</h3>
+          <p class="service-desc">Build a strong foundation with expert bookkeeping services. Monthly closes, reconciliations, and financial statements delivered on time.</p>
+          <a class="service-link" href="#">Learn more</a>
+        </div>
+        <div class="service-card">
+          <div class="service-icon" style="background:rgba(234,179,8,0.1);">📊</div>
+          <h3 class="service-name">Tax Services</h3>
+          <p class="service-desc">Filing, planning, and compliance handled by CPAs who specialize in startups and growing businesses. Never miss a deadline.</p>
+          <a class="service-link" href="#">Learn more</a>
+        </div>
+        <div class="service-card">
+          <div class="service-icon" style="background:rgba(34,197,94,0.1);">💼</div>
+          <h3 class="service-name">CFO Services</h3>
+          <p class="service-desc">Get a seasoned fractional CFO to model growth, manage fundraising, and build financial strategy alongside your leadership team.</p>
+          <a class="service-link" href="#">Learn more</a>
+        </div>
+        <div class="service-card">
+          <div class="service-icon" style="background:rgba(239,68,68,0.1);">🔬</div>
+          <h3 class="service-name">R&amp;D Tax Credit</h3>
+          <p class="service-desc">Claim every dollar you're owed. Our team identifies qualifying R&amp;D activities and maximizes your federal and state credits.</p>
+          <a class="service-link" href="#">Learn more</a>
+        </div>
+        <div class="service-card">
+          <div class="service-icon" style="background:rgba(14,165,233,0.1);">🚀</div>
+          <h3 class="service-name">Startup Services</h3>
+          <p class="service-desc">Entity setup, investor reporting, cap table management — everything early-stage founders need to launch and scale.</p>
+          <a class="service-link" href="#">Learn more</a>
+        </div>
+        <div class="service-card">
+          <div class="service-icon" style="background:rgba(168,85,247,0.1);">⚙️</div>
+          <h3 class="service-name">Outsourced Operations</h3>
+          <p class="service-desc">AP/AR management, payroll, and operational finance support — tailored to your stage and designed to scale with you.</p>
+          <a class="service-link" href="#">Learn more</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── HOW IT WORKS ── -->
+  <section class="how">
+    <div class="section-inner">
+      <div class="how-grid">
+        <div>
+          <div class="section-label">How It Works</div>
+          <h2 class="section-title">50% expert humans. 50% powerful software.</h2>
+          <p class="section-sub">Pilot's unique approach pairs dedicated finance experts with our proprietary platform — giving you accuracy, speed, and real insight.</p>
+          <div class="how-steps">
+            <div class="how-step">
+              <div class="step-num">1</div>
+              <div class="step-content">
+                <h3>Connect your accounts</h3>
+                <p>Securely link your bank, payroll, and billing accounts in minutes. Our platform ingests everything automatically.</p>
+              </div>
+            </div>
+            <div class="how-step">
+              <div class="step-num">2</div>
+              <div class="step-content">
+                <h3>Your team gets to work</h3>
+                <p>A dedicated bookkeeper reviews every transaction, categorizes your books, and prepares monthly financials.</p>
+              </div>
+            </div>
+            <div class="how-step">
+              <div class="step-num">3</div>
+              <div class="step-content">
+                <h3>Access real-time reports</h3>
+                <p>Log into your dashboard to see P&amp;L, balance sheet, cash flow, and custom reports — always up to date.</p>
+              </div>
+            </div>
+            <div class="how-step">
+              <div class="step-num">4</div>
+              <div class="step-content">
+                <h3>Get strategic guidance</h3>
+                <p>Your CFO advisor interprets the numbers and helps you make the decisions that drive growth.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="how-visual">
+          <div style="font-size:13px;font-weight:700;color:var(--gray-500);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:18px;">Your Reports</div>
+          <div class="report-row">
+            <div class="report-name">
+              <div class="report-icon-sm" style="background:rgba(95,46,229,0.1);">📄</div>
+              Income Statement
+            </div>
+            <div class="report-meta">Mar 2026 · Ready</div>
+          </div>
+          <div class="report-row">
+            <div class="report-name">
+              <div class="report-icon-sm" style="background:rgba(34,197,94,0.1);">📋</div>
+              Balance Sheet
+            </div>
+            <div class="report-meta">Mar 2026 · Ready</div>
+          </div>
+          <div class="report-row">
+            <div class="report-name">
+              <div class="report-icon-sm" style="background:rgba(234,179,8,0.1);">💧</div>
+              Cash Flow Statement
+            </div>
+            <div class="report-meta">Mar 2026 · Ready</div>
+          </div>
+          <div class="report-row">
+            <div class="report-name">
+              <div class="report-icon-sm" style="background:rgba(239,68,68,0.1);">🧮</div>
+              R&amp;D Credit Report
+            </div>
+            <div class="report-meta">Feb 2026 · Ready</div>
+          </div>
+          <div class="report-row">
+            <div class="report-name">
+              <div class="report-icon-sm" style="background:rgba(14,165,233,0.1);">📈</div>
+              Investor Dashboard
+            </div>
+            <div class="report-meta">Q1 2026 · Ready</div>
+          </div>
+          <div style="margin-top:20px;padding:16px;background:var(--purple-bg);border:1.5px solid var(--purple-border);border-radius:12px;display:flex;align-items:center;gap:12px;">
+            <span style="font-size:24px;">💬</span>
+            <div>
+              <div style="font-size:13px;font-weight:700;color:var(--black);margin-bottom:3px;">Message from your bookkeeper</div>
+              <div style="font-size:12px;color:var(--gray-700);">"Your March close is complete. Net income was up 31% — great month!"</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TESTIMONIALS ── -->
+  <section class="testimonials">
+    <div class="section-inner">
+      <div class="testimonials-header">
+        <div class="section-label">Customer Stories</div>
+        <h2 class="section-title">Loved by founders everywhere</h2>
+        <p class="section-sub">See why thousands of growth-driven companies trust Pilot with their finances.</p>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="tcard-stars">★★★★★</div>
+          <p class="tcard-quote">Pilot has been a game-changer. We used to spend 2 weeks every month on bookkeeping — now it's done automatically and we always have clean, accurate financials when our investors ask.</p>
+          <div class="tcard-author">
+            <div class="tcard-avatar" style="background:#5F2EE5;">SL</div>
+            <div>
+              <div class="tcard-name">Sarah Lin</div>
+              <div class="tcard-role">Co-Founder & CEO, Maev</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="tcard-stars">★★★★★</div>
+          <p class="tcard-quote">The R&amp;D credit analysis alone paid for the entire year of service. The team is incredibly responsive and they actually understand what it's like to run a startup.</p>
+          <div class="tcard-author">
+            <div class="tcard-avatar" style="background:#E5612E;">JR</div>
+            <div>
+              <div class="tcard-name">James Roth</div>
+              <div class="tcard-role">CTO, OptimalAI</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="tcard-stars">★★★★★</div>
+          <p class="tcard-quote">We switched from a local CPA after our Series A and it was the best decision we made. Pilot scales with us and the CFO services have been invaluable during our fundraise.</p>
+          <div class="tcard-author">
+            <div class="tcard-avatar" style="background:#2EE5A3; color:#0D0D1A;">AP</div>
+            <div>
+              <div class="tcard-name">Anika Patel</div>
+              <div class="tcard-role">CFO, Passage AI</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TEAM ── -->
+  <section class="team">
+    <div class="section-inner">
+      <div class="team-header">
+        <div class="section-label">Our Team</div>
+        <h2 class="section-title">Your dedicated finance experts</h2>
+        <p class="section-sub">Every Pilot client is paired with a dedicated bookkeeper and has access to seasoned CFO advisors.</p>
+      </div>
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="team-card-photo" style="background:linear-gradient(135deg,#f0ebff,#ddd6fe);">👩‍💼</div>
+          <div class="team-card-body">
+            <div class="team-card-name">Yi Jean Lim</div>
+            <div class="team-card-role">Senior CFO Advisor</div>
+            <p class="team-card-quote">I help founders understand their unit economics so they can make confident decisions when pitching investors.</p>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-card-photo" style="background:linear-gradient(135deg,#fef3c7,#fde68a);">👨‍💻</div>
+          <div class="team-card-body">
+            <div class="team-card-name">Cole Levin</div>
+            <div class="team-card-role">CFO Advisor</div>
+            <p class="team-card-quote">Cash flow forecasting is my specialty. I help teams see around corners and plan for every scenario.</p>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-card-photo" style="background:linear-gradient(135deg,#d1fae5,#a7f3d0);">👩‍🔬</div>
+          <div class="team-card-body">
+            <div class="team-card-name">Neha Banik</div>
+            <div class="team-card-role">Tax Lead</div>
+            <p class="team-card-quote">Startups leave money on the table every year. My job is to make sure that never happens to our clients.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── GRANT BANNER ── -->
+  <div class="grant-banner">
+    <div class="grant-inner">
+      <div class="grant-amount"><span>$</span>250,000</div>
+      <p class="grant-desc">in grants available for qualifying startups.<br />Apply before the deadline and let Pilot handle your financials.</p>
+      <div class="grant-deadline">⏰ Deadline: March 31, 2026</div>
+      <br />
+      <a class="btn-white" href="#">Apply Now</a>
+    </div>
+  </div>
+
+  <!-- ── PRICING ── -->
+  <section class="pricing">
+    <div class="section-inner">
+      <div class="pricing-header">
+        <div class="section-label">Pricing</div>
+        <h2 class="section-title">Simple, transparent pricing</h2>
+        <p class="section-sub">Plans that grow with your business. No hidden fees, no surprises.</p>
+      </div>
+      <div class="pricing-cards">
+        <div class="pricing-card">
+          <div class="pricing-tier">Core</div>
+          <div class="pricing-price"><sup>$</sup>499<sub>/mo</sub></div>
+          <p class="pricing-desc">For early-stage companies with straightforward books and under $1M in annual expenses.</p>
+          <div class="pricing-divider"></div>
+          <ul class="pricing-features">
+            <li>Monthly bookkeeping</li>
+            <li>Financial statements</li>
+            <li>Dedicated bookkeeper</li>
+            <li>Pilot dashboard access</li>
+            <li>Annual tax filing add-on</li>
+          </ul>
+          <a class="btn-outline-purple" href="#">Get Started</a>
+        </div>
+
+        <div class="pricing-card featured">
+          <div class="pricing-badge">Most Popular</div>
+          <div class="pricing-tier">Select</div>
+          <div class="pricing-price"><sup>$</sup>849<sub>/mo</sub></div>
+          <p class="pricing-desc">For growing companies ready for deeper financial insights and proactive tax planning.</p>
+          <div class="pricing-divider"></div>
+          <ul class="pricing-features">
+            <li>Everything in Core</li>
+            <li>CFO advisory sessions</li>
+            <li>R&amp;D credit analysis</li>
+            <li>Cash flow forecasting</li>
+            <li>Investor reporting</li>
+            <li>Priority support</li>
+          </ul>
+          <a class="btn-outline-purple" href="#">Get Started</a>
+        </div>
+
+        <div class="pricing-card">
+          <div class="pricing-tier">Enterprise</div>
+          <div class="pricing-price" style="font-size:32px;letter-spacing:-1px;">Custom</div>
+          <p class="pricing-desc">For high-growth companies and those with complex multi-entity or international operations.</p>
+          <div class="pricing-divider"></div>
+          <ul class="pricing-features">
+            <li>Everything in Select</li>
+            <li>Dedicated CFO advisor</li>
+            <li>Custom reporting</li>
+            <li>Multi-entity support</li>
+            <li>Outsourced AP/AR</li>
+            <li>SLA guarantees</li>
+          </ul>
+          <a class="btn-outline-purple" href="#">Talk to Sales</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="footer-logo">Pilot<span>.</span></span>
+          <p class="footer-tagline">The modern finance solution for startups and growing businesses. Expert humans + smart software.</p>
+          <div class="footer-social">
+            <a class="social-icon" href="#">𝕏</a>
+            <a class="social-icon" href="#">in</a>
+            <a class="social-icon" href="#">▶</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul class="footer-links">
+            <li><a href="#">Bookkeeping</a></li>
+            <li><a href="#">Tax Services</a></li>
+            <li><a href="#">CFO Services</a></li>
+            <li><a href="#">R&amp;D Credit</a></li>
+            <li><a href="#">Startup Services</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Industries</h4>
+          <ul class="footer-links">
+            <li><a href="#">SaaS</a></li>
+            <li><a href="#">E-Commerce</a></li>
+            <li><a href="#">Healthcare</a></li>
+            <li><a href="#">Fintech</a></li>
+            <li><a href="#">Consumer</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul class="footer-links">
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Press</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <ul class="footer-links">
+            <li><a href="#">Customer Stories</a></li>
+            <li><a href="#">Events</a></li>
+            <li><a href="#">Documentation</a></li>
+            <li><a href="#">Pricing</a></li>
+            <li><a href="#">Free Trial</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2026 Pilot Financial Inc. All rights reserved. Pilot is not a CPA firm.</p>
+        <div class="footer-legal">
+          <a href="#">Terms of Service</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Subscription Agreement</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Navbar scroll shadow
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 10);
+    });
+  </script>
+
+</body>
+</html>

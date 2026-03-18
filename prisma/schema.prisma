@@ -1,0 +1,132 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id               String    @id @default(cuid())
+  email            String    @unique
+  name             String?
+  image            String?
+  role             String    @default("buyer") // buyer | reviewer | vendor | admin
+  company          String?
+  jobTitle         String?
+  linkedinVerified Boolean   @default(false)
+  emailVerified    DateTime?
+  createdAt        DateTime  @default(now())
+  accounts         Account[]
+  sessions         Session[]
+  reviews          Review[]
+  savedVendors     SavedVendor[]
+  vendorAccount    Vendor?   @relation("VendorClaim")
+
+  @@map("users")
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+  user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@unique([provider, providerAccountId])
+  @@map("accounts")
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@map("sessions")
+}
+
+model Vendor {
+  id              String   @id @default(cuid())
+  name            String
+  slug            String   @unique
+  description     String   @db.Text
+  logoUrl         String?
+  website         String?
+  foundedYear     String?
+  hqCountry       String?
+  categories      String[]
+  regions         String[]
+  currencies      String[]
+  paymentMethods  String[]
+  certifications  String[]
+  integrations    String[]
+  pricingModel    String?
+  idealCompanySize String[]
+  uptimeSla       String?
+  supportChannels String[]
+  apiRest         Boolean  @default(false)
+  apiGraphql      Boolean  @default(false)
+  apiWebhooks     Boolean  @default(false)
+  sdkLanguages    String[]
+  avgRating       Float    @default(0)
+  reviewCount     Int      @default(0)
+  claimedByUserId String?  @unique
+  claimedBy       User?    @relation("VendorClaim", fields: [claimedByUserId], references: [id])
+  featured        Boolean  @default(false)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  reviews         Review[]
+  savedBy         SavedVendor[]
+
+  @@map("vendors")
+}
+
+model Review {
+  id              String   @id @default(cuid())
+  vendorId        String
+  userId          String
+  overallRating   Int
+  integrationRating   Int?
+  docsRating      Int?
+  uptimeRating    Int?
+  supportRating   Int?
+  pricingRating   Int?
+  complianceRating Int?
+  likedText       String   @db.Text
+  improvedText    String   @db.Text
+  useCaseText     String   @db.Text
+  reviewerCompanySize String?
+  reviewerRole    String?
+  reviewerRegion  String?
+  reviewerVertical String?
+  usageDuration   String?
+  verified        Boolean  @default(false)
+  verificationMethod String?
+  status          String   @default("pending") // pending | approved | rejected
+  vendorResponse  String?  @db.Text
+  createdAt       DateTime @default(now())
+  vendor          Vendor   @relation(fields: [vendorId], references: [id])
+  user            User     @relation(fields: [userId], references: [id])
+
+  @@map("reviews")
+}
+
+model SavedVendor {
+  id        String   @id @default(cuid())
+  userId    String
+  vendorId  String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  vendor    Vendor   @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+  @@unique([userId, vendorId])
+  @@map("saved_vendors")
+}
